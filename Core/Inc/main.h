@@ -7,7 +7,7 @@
   ******************************************************************************
   * @attention
   *
-  * Copyright (c) 2025 STMicroelectronics.
+  * Copyright (c) 2026 STMicroelectronics.
   * All rights reserved.
   *
   * This software is licensed under terms that can be found in the LICENSE file
@@ -57,14 +57,14 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
-#define MIC_Pin GPIO_PIN_0
-#define MIC_GPIO_Port GPIOA
+#define ACC_Pin GPIO_PIN_0
+#define ACC_GPIO_Port GPIOA
 #define KEY_Pin GPIO_PIN_1
 #define KEY_GPIO_Port GPIOA
-#define LED_BLUE_Pin GPIO_PIN_5
-#define LED_BLUE_GPIO_Port GPIOA
 #define LED_RED_Pin GPIO_PIN_6
 #define LED_RED_GPIO_Port GPIOA
+#define LED_BLUE_Pin GPIO_PIN_7
+#define LED_BLUE_GPIO_Port GPIOA
 
 /* USER CODE BEGIN Private defines */
 

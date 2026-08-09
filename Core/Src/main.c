@@ -6,7 +6,7 @@
   ******************************************************************************
   * @attention
   *
-  * Copyright (c) 2025 STMicroelectronics.
+  * Copyright (c) 2026 STMicroelectronics.
   * All rights reserved.
   *
   * This software is licensed under terms that can be found in the LICENSE file
@@ -24,8 +24,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 int color=1;
-int MIC=0;//²ÉÑùÖµ
-
+int ACC=0;
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -95,6 +94,7 @@ int main(void)
   MX_GPIO_Init();
   MX_ADC1_Init();
   /* USER CODE BEGIN 2 */
+
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -104,14 +104,13 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-		
 		KEY_color();
 		HL_color();
 
-		HAL_ADC_Start(&hadc1);						//ADC1Æô¶¯×ª»»
-		MIC = HAL_ADC_GetValue(&hadc1);		//½«ADC1µÄÖµ¸³¸øMIC
-		HAL_ADC_Stop(&hadc1);							//ADC1Í£Ö¹×ª»»
-		if(MIC>3850)//ÔÚÕâÀïÐÞ¸Ä£¬×î´ó4096£¬ÊýÔ½´óÁéÃô¶ÈÔ½µÍ
+		HAL_ADC_Start(&hadc1);						//ADC1ï¿½ï¿½ï¿½ï¿½×ªï¿½ï¿½
+		ACC = HAL_ADC_GetValue(&hadc1);		//ï¿½ï¿½ADC1ï¿½ï¿½Öµï¿½ï¿½ï¿½ï¿½MIC
+		HAL_ADC_Stop(&hadc1);							//ADC1Í£Ö¹×ªï¿½ï¿½
+		if(ACC>3850)//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Þ¸Ä£ï¿½ï¿½ï¿½ï¿½4096ï¿½ï¿½ï¿½ï¿½Ô½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô½ï¿½ï¿½
 		{
 			switch (color)
 			{
@@ -142,7 +141,7 @@ int main(void)
 			}
 		}
 		 
-		if(MIC>1850&MIC<3850)//ÔÚÕâÀïÐÞ¸Ä£¬×î´ó4096£¬ÊýÔ½´óÁéÃô¶ÈÔ½µÍ
+		if(ACC>1850&ACC<3850)//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Þ¸Ä£ï¿½ï¿½ï¿½ï¿½4096ï¿½ï¿½ï¿½ï¿½Ô½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô½ï¿½ï¿½
 		{
 			switch (color)
 			{
@@ -172,9 +171,7 @@ int main(void)
 				}
 			}
 		}
-		
-		//HAL_IWDG_Refresh(&hiwdg);
-				
+
   }
   /* USER CODE END 3 */
 }
@@ -199,7 +196,12 @@ void SystemClock_Config(void)
   RCC_OscInitStruct.HSIState = RCC_HSI_ON;
   RCC_OscInitStruct.HSIDiv = RCC_HSI_DIV1;
   RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
-  RCC_OscInitStruct.PLL.PLLState = RCC_PLL_NONE;
+  RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
+  RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSI;
+  RCC_OscInitStruct.PLL.PLLM = RCC_PLLM_DIV1;
+  RCC_OscInitStruct.PLL.PLLN = 8;
+  RCC_OscInitStruct.PLL.PLLP = RCC_PLLP_DIV2;
+  RCC_OscInitStruct.PLL.PLLR = RCC_PLLR_DIV2;
   if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
   {
     Error_Handler();
@@ -209,11 +211,11 @@ void SystemClock_Config(void)
   */
   RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK|RCC_CLOCKTYPE_SYSCLK
                               |RCC_CLOCKTYPE_PCLK1;
-  RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_HSI;
+  RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK;
   RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
   RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV1;
 
-  if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_0) != HAL_OK)
+  if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_2) != HAL_OK)
   {
     Error_Handler();
   }
@@ -235,7 +237,7 @@ void LED_OFF(void)
 			 HAL_GPIO_WritePin(LED_RED_GPIO_Port,LED_RED_Pin,GPIO_PIN_SET);
 			 HAL_GPIO_WritePin(LED_BLUE_GPIO_Port,LED_BLUE_Pin,GPIO_PIN_SET);
 }
-void HL_color(void)//¿ª¹ØµÆº¯Êý
+void HL_color(void)//ï¿½ï¿½ï¿½ØµÆºï¿½ï¿½ï¿½
 {
 	switch (color)
 	{
@@ -256,7 +258,7 @@ void HL_color(void)//¿ª¹ØµÆº¯Êý
 		}
 	}
 }
-void KEY_color(void)//¼ì²â°´¼ü°´ÏÂµÄº¯Êý
+void KEY_color(void)//ï¿½ï¿½â°´ï¿½ï¿½ï¿½ï¿½ï¿½ÂµÄºï¿½ï¿½ï¿½
 {
 	if( HAL_GPIO_ReadPin(KEY_GPIO_Port,KEY_Pin)==0)
 	{
@@ -269,7 +271,6 @@ void KEY_color(void)//¼ì²â°´¼ü°´ÏÂµÄº¯Êý
 		color=0;
 	}
 }
-
 /* USER CODE END 4 */
 
 /**
@@ -283,13 +284,10 @@ void Error_Handler(void)
   __disable_irq();
   while (1)
   {
-
-
-	}
+  }
   /* USER CODE END Error_Handler_Debug */
 }
-
-#ifdef  USE_FULL_ASSERT
+#ifdef USE_FULL_ASSERT
 /**
   * @brief  Reports the name of the source file and the source line number
   *         where the assert_param error has occurred.

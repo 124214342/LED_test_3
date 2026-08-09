@@ -1,0 +1,14 @@
+# Build artifacts
+build/
+
+# STM32CubeMX temporary files
+mx.scratch
+
+# IDE / toolchain local caches
+.settings/
+.vscode/
+
+# AI agent / personal tooling
+.claude/
+.agents/
+.codex/
